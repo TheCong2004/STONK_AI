@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STONK AI GMV</title>
+  <link rel="stylesheet" href="../styles/login.css">
+  <link rel="stylesheet" href="../styles/stonk-theme.css">
+</head>
+<body>
+
+<!-- Hiệu ứng nền -->
+<div class="bg-glow"></div>
+<div class="bg-glow2"></div>
+
+<div class="popup-wrap">
+
+  <!-- Header cố định -->
+  <div class="popup-header">
+    <img src="../assets/icons/icon48.png" alt="Stonk" class="popup-logo">
+    <div class="popup-header-text">
+      <div class="popup-title">STONK AI GMV</div>
+      <div class="popup-sub">TikTok Shop Intelligence • Auto Report • V56.5.1</div>
+    </div>
+    <button id="btn-theme-toggle" class="theme-toggle" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+      <span id="theme-toggle-icon">☀️</span>
+    </button>
+    <div style="display:none" class="popup-version">V56.5.1</div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION: LOGIN
+  ══════════════════════════════════════ -->
+  <div id="section-login" class="section" style="display:none">
+    <div class="login-section">
+      <div class="login-welcome">
+        <span class="login-icon">🔐</span>
+        <div class="login-title">Đăng Nhập</div>
+        <div class="login-hint">Nhập tài khoản Stonk Agency của bạn</div>
+      </div>
+
+      <div id="login-msg" class="msg"></div>
+
+      <div class="form-group">
+        <label class="form-label">👤 Tên đăng nhập</label>
+        <input type="text" id="inp-user" class="form-input" placeholder="username..." autocomplete="username" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="form-group">
+        <label class="form-label">🔑 Mật khẩu</label>
+        <div class="pw-wrapper">
+          <input type="password" id="inp-pass" class="form-input pw-input" placeholder="password..." autocomplete="current-password">
+          <span class="pw-toggle" data-target="inp-pass">👁️</span>
+        </div>
+      </div>
+
+      <label class="terms-accept-row">
+        <input type="checkbox" id="terms-accept" checked>
+        <span>
+          Tôi đã đọc và đồng ý với
+          <button type="button" id="btn-open-terms" class="terms-link">Điều khoản sử dụng STONK AI GMV</button>
+        </span>
+      </label>
+
+      <button id="btn-login" class="btn btn-primary" style="margin-top:4px">
+        🚀 VÀO HỆ THỐNG
+      </button>
+
+      <div style="text-align:center;margin-top:10px">
+        <span style="font-size:10px;color:#7c6fa0">Chưa có tài khoản? </span>
+        <button id="btn-go-register" style="background:none;border:none;color:#cf43f7;font-size:10px;cursor:pointer;font-weight:700;text-decoration:underline;padding:0">Đăng ký ngay</button>
+      </div>
+      <div style="text-align:center;margin-top:6px;font-size:9px;color:#7c6fa0">
+        Liên hệ Admin nếu quên mật khẩu
+      </div>
+      <div class="divider" style="margin:12px 0"></div>
+      <button id="btn-open-guide-login" class="btn btn-secondary full-width" style="padding:8px;font-size:10px;background:rgba(139,61,255,0.05);border-color:rgba(139,61,255,0.2)">
+        📖 HƯỚNG DẪN SỬ DỤNG
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION: ĐIỀU KHOẢN SỬ DỤNG
+  ══════════════════════════════════════ -->
+  <div id="section-terms" class="section" style="display:none">
+    <div class="terms-section">
+      <div class="panel-title">
+        <button class="back-btn" id="btn-back-terms">←</button>
+        Điều khoản sử dụng
+      </div>
+      <div class="terms-scroll">
+        <h3>Điều khoản sử dụng STONK AI GMV</h3>
+        <p>Khi bấm đồng ý, tải về, cài đặt hoặc sử dụng STONK AI GMV, bạn xác nhận đã đọc, hiểu và chấp thuận các điều khoản dưới đây.</p>
+
+        <h4>1. Phạm vi cấp quyền sử dụng</h4>
+        <p>STONK AI GMV là phần mềm máy tính được bảo hộ theo quy định pháp luật sở hữu trí tuệ Việt Nam và các quy định liên quan. Phần mềm chỉ được cung cấp qua website này hoặc các kênh phân phối chính thức do Stonk Agency xác nhận.</p>
+        <ul>
+          <li>Tài khoản và bản phần mềm chỉ dùng cho cá nhân hoặc đơn vị đã được cấp quyền.</li>
+          <li>Không sao chép, chia sẻ lại, bán lại, cho thuê, phân phối, dịch ngược, bóc tách, chỉnh sửa, can thiệp mã nguồn hoặc tạo bản phái sinh nếu chưa có chấp thuận bằng văn bản.</li>
+        </ul>
+
+        <h4>2. Không tự ý chỉnh sửa phần mềm</h4>
+        <p>Hệ thống gồm nhiều thành phần liên kết với nhau như luồng vận hành, cấu hình tài khoản, đồng bộ dữ liệu, xử lý cookie, báo cáo và các mô-đun hỗ trợ AI. Một thay đổi nhỏ trong tập tin hoặc cấu hình có thể làm sai dữ liệu hoặc gây lỗi vận hành.</p>
+        <ul>
+          <li>Người dùng tự chịu trách nhiệm với mọi thay đổi, can thiệp hoặc sử dụng ngoài hướng dẫn.</li>
+          <li>Nhà phát triển có quyền từ chối hỗ trợ đối với bản đã bị chỉnh sửa, sao chép, chia sẻ trái phép hoặc chạy trong môi trường không được khuyến nghị.</li>
+        </ul>
+
+        <h4>3. Dữ liệu cục bộ, AI và bảo mật thiết bị</h4>
+        <p>Nhiều dữ liệu vận hành, dữ liệu cấu hình, dữ liệu đọc từ tệp và mô-đun hỗ trợ AI được xử lý hoặc lưu trữ cục bộ trên thiết bị của bạn. Bạn cần tự bảo mật máy tính, trình duyệt, tài khoản TikTok, tài khoản STONK và dữ liệu kinh doanh đưa vào hệ thống.</p>
+        <ul>
+          <li>Không cài đặt phần mềm trên thiết bị công cộng, thiết bị không tin cậy hoặc máy có nguy cơ nhiễm mã độc.</li>
+          <li>Không chia sẻ thư mục tiện ích, cookie, mã đăng nhập, tài khoản hoặc tệp dữ liệu cho người không có thẩm quyền.</li>
+          <li>Kết quả phân tích, gợi ý AI và cảnh báo vận hành chỉ mang tính hỗ trợ. Người dùng vẫn cần kiểm tra lại trước khi thao tác trên shop hoặc quảng cáo.</li>
+        </ul>
+
+        <h4>4. Đồng bộ tài khoản giữa nhiều máy</h4>
+        <p>Một phần dữ liệu có thể được dùng cho tính năng đồng bộ tài khoản, shop và cấu hình giữa nhiều máy. Nếu không muốn sử dụng, bạn có thể tắt đồng bộ và xóa URL đồng bộ trong popup trước khi vận hành.</p>
+        <ul>
+          <li>Người dùng tự quyết định bật/tắt đồng bộ và tự chịu trách nhiệm với dữ liệu đã chọn đưa lên máy chủ đồng bộ.</li>
+          <li>Nhà phát triển không chịu trách nhiệm đối với rủi ro phát sinh từ việc chia sẻ thiết bị, chia sẻ tài khoản, cấu hình sai URL đồng bộ hoặc dùng máy chủ đồng bộ ngoài khuyến nghị.</li>
+        </ul>
+
+        <h4>5. Tài khoản, mật khẩu và hỗ trợ</h4>
+        <ul>
+          <li>Sau khi được cấp tài khoản, vui lòng đổi mật khẩu trong lần sử dụng đầu tiên.</li>
+          <li>Bạn có trách nhiệm giữ bí mật thông tin đăng nhập và không cho mượn hoặc chia sẻ tài khoản.</li>
+          <li>Hỗ trợ kỹ thuật chỉ áp dụng trong phạm vi tài khoản hợp lệ, bản phần mềm hợp lệ và cách sử dụng đúng hướng dẫn.</li>
+        </ul>
+
+        <h4>6. Giới hạn trách nhiệm</h4>
+        <p>STONK AI GMV là công cụ hỗ trợ vận hành và phân tích. Phần mềm không thay thế hoàn toàn quyết định của người vận hành, không bảo đảm doanh thu, lợi nhuận, hiệu quả quảng cáo hoặc kết quả kinh doanh cụ thể.</p>
+        <p>Nhà phát triển không chịu trách nhiệm đối với thiệt hại phát sinh từ dữ liệu đầu vào sai, tài khoản nền tảng bị giới hạn, thay đổi chính sách của bên thứ ba, lỗi kết nối, thao tác sai, chỉnh sửa trái phép hoặc sử dụng ngoài phạm vi được hướng dẫn.</p>
+      </div>
+      <label class="terms-accept-row terms-accept-row-bottom">
+        <input type="checkbox" id="terms-accept-bottom" checked>
+        <span>Tôi đồng ý với Điều khoản sử dụng STONK AI GMV.</span>
+      </label>
+      <button id="btn-terms-done" class="btn btn-primary" style="margin-top:8px">ĐỒNG Ý VÀ QUAY LẠI</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION: ĐĂNG KÝ
+  ══════════════════════════════════════ -->
+  <div id="section-register" class="section" style="display:none">
+    <div class="login-section register-section">
+      <div class="login-welcome">
+        <span class="login-icon">✍️</span>
+        <div class="login-title">Đăng Ký</div>
+        <div class="login-hint">Dùng thử miễn phí 1 tháng</div>
+      </div>
+
+      <div id="reg-msg" class="msg"></div>
+      <div class="trial-register-note">
+        <strong>🎁 Tài khoản dùng thử</strong>
+        <span>Đăng ký xong hệ thống sẽ tự đăng nhập. Khi hết hạn, liên hệ Zalo để gia hạn.</span>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">👤 Tên đăng nhập</label>
+        <input type="text" id="reg-user" class="form-input" placeholder="vd: nguyenvan.st..." autocorrect="off" spellcheck="false">
+      </div>
+      <div class="form-group">
+        <label class="form-label">📛 Tên hiển thị</label>
+        <input type="text" id="reg-display" class="form-input" placeholder="vd: Nguyễn Văn...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">📧 Email</label>
+        <input type="email" id="reg-email" class="form-input" placeholder="name@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">📱 Số điện thoại</label>
+        <input type="tel" id="reg-phone" class="form-input" placeholder="09xxxxxxxx" autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label class="form-label">🔑 Mật khẩu</label>
+        <div class="pw-wrapper">
+          <input type="password" id="reg-pass" class="form-input pw-input" placeholder="Tối thiểu 8 ký tự...">
+          <span class="pw-toggle" data-target="reg-pass">👁️</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">🔑 Xác nhận mật khẩu</label>
+        <div class="pw-wrapper">
+          <input type="password" id="reg-pass2" class="form-input pw-input" placeholder="Nhập lại password...">
+          <span class="pw-toggle" data-target="reg-pass2">👁️</span>
+        </div>
+      </div>
+      <label class="terms-accept-row register-terms-row">
+        <input type="checkbox" id="reg-terms" checked>
+        <span>Tôi đồng ý với Điều khoản sử dụng STONK AI GMV.</span>
+      </label>
+
+      <button id="btn-register" class="btn btn-primary" style="margin-top:4px">
+        ✅ ĐĂNG KÝ
+      </button>
+
+      <div style="text-align:center;margin-top:10px">
+        <span style="font-size:10px;color:#7c6fa0">Đã có tài khoản? </span>
+        <button id="btn-go-login" style="background:none;border:none;color:#cf43f7;font-size:10px;cursor:pointer;font-weight:700;text-decoration:underline;padding:0">Đăng nhập</button>
+      </div>
+      <div style="text-align:center;margin-top:6px;font-size:9px;color:#7c6fa0">
+        💡 Cần cấu hình Server URL trong Cloud Sync để đồng bộ với STONK AI DATA
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION: MENU (Sau đăng nhập)
+  ══════════════════════════════════════ -->
+  <div id="section-menu" class="section" style="display:none">
+
+    <!-- User bar -->
+    <div class="user-bar">
+      <div class="user-avatar">
+        <span id="menu-avatar-letter">S</span>
+      </div>
+      <div class="user-info">
+        <div class="user-name" id="menu-user-name">User</div>
+        <div class="user-role" id="menu-user-role">👤 User</div>
+        <div id="menu-license-label" style="font-size:10px;color:#86efac;font-weight:800;margin-top:2px">⏳ ...</div>
+      </div>
+      <div class="user-actions">
+        <button class="change-password-btn" id="btn-change-password-menu" type="button" title="Đổi mật khẩu">
+          🔐 Đổi MK
+        </button>
+        <button class="logout-mini-btn" id="btn-logout" type="button" title="Đăng xuất">
+          🚪 Đăng Xuất
+        </button>
+      </div>
+    </div>
+
+    <!-- Shop dropdown chọn nhanh -->
+    <div id="shop-quick-select-wrap" style="padding:4px 14px 0;display:none">
+      <label style="font-size:10px;color:#9b7ec8;display:block;margin-bottom:4px">🛒 Đăng Nhập Nhanh Vào Shop</label>
+      <select id="shop-quick-select" class="form-input" style="padding:7px 10px;font-size:11px;cursor:pointer;background:rgba(30,20,54,0.9)">
+        <option value="">-- Chọn Shop Để Mở --</option>
+      </select>
+    </div>
+
+    <!-- Menu buttons -->
+    <div class="menu-grid">
+      <button class="menu-btn menu-dashboard" id="btn-dashboard">
+        <span class="icon">🏬</span>
+        <span>Quản Lý Đa Shop</span>
+      </button>
+      <button class="menu-btn menu-seller" id="btn-seller">
+        <span class="icon">🚀</span>
+        <span>Đến Trang GMV</span>
+      </button>
+      <button class="menu-btn menu-sync" id="btn-sync-menu">
+        <span class="icon">🔄</span>
+        <span>Đồng Bộ Dữ Liệu</span>
+      </button>
+      <button class="menu-btn" id="btn-auto-chat-live" title="Mở Auto Chat AI LIVE">
+        <span class="icon">💬</span>
+        <span>Auto Chat LIVE</span>
+      </button>
+      <button class="menu-btn menu-data" id="btn-open-web" style="display:none" title="Mở Stonk AI Data">
+        <span class="icon">📈</span>
+        <span>Stonk AI Data</span>
+      </button>
+      <button class="menu-btn" id="btn-open-guide-menu">
+        <span class="icon">📖</span>
+        <span>Hướng dẫn</span>
+      </button>
+      <button class="menu-btn" id="btn-video-download">
+        <span class="icon">⬇️</span>
+        <span>Tải video</span>
+      </button>
+      <button class="menu-btn danger" id="btn-open-extension-disable" title="Mở trang quản lý tiện ích để tắt STONK AI GMV hoàn toàn">
+        <span class="icon">⛔</span>
+        <span>Tắt hệ thống</span>
+      </button>
+      <button class="menu-btn full-width shop-video-toggle is-off" id="btn-shop-video-toggle" title="Bật/tắt module xem video gắn giỏ cũ của STONK" style="display:none">
+        <span class="icon" id="shop-video-toggle-icon">🚫📹</span>
+        <span id="shop-video-toggle-text">Xem video gắn giỏ STONK: Tắt</span>
+      </button>
+      <button class="menu-btn shop-video-toggle is-on" id="btn-product-viewer-toggle" title="Bật/tắt hiển thị sản phẩm trên video TikTok">
+        <span class="icon" id="product-viewer-toggle-icon">🏷️</span>
+        <span id="product-viewer-toggle-text">Xem sản phẩm: Bật</span>
+      </button>
+      <button class="menu-btn" id="btn-video-tools-settings" title="Mở cài đặt xem video">
+        <span class="icon">⚙️</span>
+        <span>Cài đặt xem video</span>
+      </button>
+    </div>
+    <details id="tiktok-file-panel" class="tiktok-file-panel">
+      <summary class="tiktok-file-panel-title">
+        <span>📥 Lấy file cho STONK AI DATA</span>
+        <span class="tiktok-file-panel-chevron">⌄</span>
+      </summary>
+      <div class="tiktok-file-panel-body">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px">
+        <button type="button" data-tiktok-sync-days="7" class="btn btn-secondary" style="font-size:9px;padding:5px 2px">7N</button><button type="button" data-tiktok-sync-days="30" class="btn btn-secondary" style="font-size:9px;padding:5px 2px">1T</button><button type="button" data-tiktok-sync-days="60" class="btn btn-secondary" style="font-size:9px;padding:5px 2px">2T</button><button type="button" data-tiktok-sync-days="90" class="btn btn-secondary" style="font-size:9px;padding:5px 2px">3T</button>
+      </div>
+      <div style="display:flex;gap:6px">
+        <input id="tiktok-sync-from" type="date" class="form-input" style="font-size:10px;padding:6px">
+        <input id="tiktok-sync-to" type="date" class="form-input" style="font-size:10px;padding:6px">
+      </div>
+      <button id="btn-tiktok-load-profile" type="button" class="btn btn-secondary" style="width:100%;margin-top:7px;padding:6px;font-size:10px">🏪 Tải tên shop & tài khoản Ads</button>
+      <div id="tiktok-profile-status" style="font-size:9px;color:#a78bfa;margin-top:5px">Chưa tải thông tin Seller.</div><div id="tiktok-ads-account-list" style="font-size:9px;color:#ddd;margin-top:4px"></div>
+      <label style="display:flex;align-items:flex-start;gap:5px;margin:7px 0 3px;font-size:9px;color:#c4b5fd"><input id="tiktok-reuse-existing-ads" type="checkbox" checked> Dùng file Ads đã có nếu khớp cả ngày bắt đầu và kết thúc</label>
+      <label style="display:flex;align-items:flex-start;gap:5px;margin:5px 0 3px;font-size:9px;color:#c4b5fd"><input id="tiktok-reuse-existing-map" type="checkbox" checked> Dùng Map SKU mới nhất trong lịch sử TikTok; bỏ chọn để tạo file mới</label>
+      <label style="display:flex;align-items:center;gap:5px;margin:8px 0 5px;font-size:10px;font-weight:800;color:#d8b4fe"><input id="tiktok-file-select-all" type="checkbox" checked> Chọn tất cả 8 file</label>
+      <div id="tiktok-file-kind-list" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;font-size:9px;color:#ddd">
+        <label><input type="checkbox" data-tiktok-file-kind="orders" checked> Đơn hàng</label><label><input type="checkbox" data-tiktok-file-kind="map" checked> Map SKU</label>
+        <label><input type="checkbox" data-tiktok-file-kind="ads" checked> Ads</label><label><input type="checkbox" data-tiktok-file-kind="income" checked> Income</label>
+        <label><input type="checkbox" data-tiktok-file-kind="onhold" checked> Onhold</label><label><input type="checkbox" data-tiktok-file-kind="koc_creators" checked> KOC Creator</label>
+        <label><input type="checkbox" data-tiktok-file-kind="koc_videos" checked> Video KOC</label><label><input type="checkbox" data-tiktok-file-kind="koc_orders" checked> Đơn KOC</label>
+      </div>
+      <button id="btn-tiktok-file-sync" class="btn btn-primary" style="width:100%;margin-top:8px;padding:7px;font-size:11px">⬇️ Tải file đã chọn về máy</button>
+      <div style="height:6px;background:rgba(255,255,255,.1);border-radius:8px;overflow:hidden;margin-top:8px"><div id="tiktok-file-sync-progress" style="height:100%;width:0;background:linear-gradient(90deg,#8b3dff,#22c55e);transition:width .3s"></div></div>
+      <div id="tiktok-file-sync-status" style="font-size:10px;color:#a78bfa;margin-top:6px">Chưa chạy · file sẽ vào Downloads/STONK-TikTok.</div>
+      <div id="tiktok-file-sync-detail" style="font-size:9px;line-height:1.4;color:#9b8db7;margin-top:4px"></div>
+      <div style="font-size:9px;line-height:1.45;color:#9b8db7;margin-top:6px">Đăng nhập TikTok Seller Center trong cùng Chrome trước khi bấm. Nếu Seller đang ở profile Chrome khác, hãy mở extension tại profile đó. <a href="https://gmv.stonkagency.vn/" target="_blank" style="color:#c084fc">Hướng dẫn/cập nhật extension</a>.</div>
+      </div>
+    </details>
+    <div id="menu-sso-msg" class="msg" style="margin:0 14px 8px"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECTION: CLOUD SYNC
+  ══════════════════════════════════════ -->
+  <div id="section-sync" class="section" style="display:none">
+    <div style="padding:12px 14px">
+
+      <div class="panel-title">
+        <button class="back-btn" id="btn-back-sync">←</button>
+        ☁️ Cloud Sync
+      </div>
+
+      <div id="sync-msg" class="msg"></div>
+
+      <div class="form-group">
+        <label class="form-label">Server URL (Cloudflare/VPS)</label>
+        <input type="url" id="sync-url" class="form-input"
+          placeholder="https://sync.stonkagency.vn">
+      </div>
+
+      <div class="sync-status">
+        <div class="sync-dot" id="sync-dot"></div>
+        <span id="sync-status-text">Chưa kết nối</span>
+      </div>
+
+      <div style="display:none;gap:6px;margin-top:8px">
+        <button id="btn-sync-test" class="btn btn-secondary" style="flex:1;padding:7px;font-size:11px">
+          🔗 Test Kết Nối
+        </button>
+      </div>
+
+      <div class="divider" style="margin:10px 0"></div>
+
+      <div style="font-size:10px;color:#7c6fa0;margin-bottom:8px">
+        📦 Upload cookie shop lên cloud để dùng trên máy khác mà không cần import lại
+      </div>
+
+      <button id="btn-account-sync-toggle" class="btn btn-secondary" style="width:100%;margin-bottom:6px;padding:8px;font-size:11px;font-weight:800">
+        ✅ Đồng bộ tài khoản: Bật
+      </button>
+      <div id="account-sync-status" style="font-size:9px;line-height:1.45;color:#9b8db7;margin-bottom:8px">
+        Cho phép tự đồng bộ cookie/shop account lên server khi hệ thống cần dùng đa thiết bị.
+      </div>
+
+      <div style="display:flex;gap:6px">
+        <button id="btn-sync-upload" class="btn btn-primary" style="flex:1;padding:8px;font-size:11px">
+          ☁️ Upload lên Cloud
+        </button>
+        <button id="btn-sync-download" class="btn btn-secondary" style="flex:1;padding:8px;font-size:11px">
+          ⬇️ Tải từ Cloud
+        </button>
+      </div>
+
+      <button id="btn-sync-delete" class="btn" style="width:100%;margin-top:6px;padding:7px;font-size:10px;background:rgba(220,38,38,0.15);border:1px solid rgba(220,38,38,0.4);color:#f87171;">
+        🗑️ Xóa toàn bộ dữ liệu trên Cloud
+      </button>
+
+      <div class="divider" style="margin:10px 0"></div>
+
+      <!-- Auto-Sync toggle -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0">
+        <div>
+          <div style="font-size:11px;font-weight:600;color:#e2d8ff">🔄 Tự Động Đồng Bộ</div>
+          <div style="font-size:9px;color:#7c6fa0;margin-top:2px">Tắt để tránh nhảy shop tự động</div>
+        </div>
+        <label class="stonk-toggle" style="flex-shrink:0">
+          <input type="checkbox" id="popup-auto-sync-toggle">
+          <span class="stonk-toggle-slider"></span>
+        </label>
+      </div>
+
+      <div style="margin-top:10px;font-size:9px;color:#7c6fa0;text-align:center">
+        Token bảo mật theo ngày • Chỉ bạn mới đọc được dữ liệu của mình
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="popup-footer">
+    © 2026 Stonk Agency · stonkagency.vn
+  </div>
+
+</div>
+
+<script src="../src/login.js"></script>
+</body>
+</html>

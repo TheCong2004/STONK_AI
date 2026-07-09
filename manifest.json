@@ -1,0 +1,202 @@
+{
+  "manifest_version": 3,
+  "name": "STONK AI GMV V56.5.1",
+  "version": "56.5.1",
+  "version_name": "56.5.1",
+  "description": "STONK AI GMV — TikTok Shop Intelligence V56.5.1",
+  "homepage_url": "https://stonkagency.vn/",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "pages/login.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    },
+    "default_title": "STONK AI GMV V56.5.1"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "cookies",
+    "contextMenus",
+    "alarms",
+    "offscreen",
+    "downloads",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "https://seller-vn.tiktok.com/*",
+    "https://seller.tiktok.com/*",
+    "https://ads.tiktok.com/*",
+    "https://business.tiktok.com/*",
+    "https://shop.tiktok.com/*",
+    "https://tiktok.com/*",
+    "https://*.tiktok.com/*",
+    "https://*.byteoversea.com/*",
+    "https://*.oecstatic.com/*",
+    "https://www.tiktok.com/*",
+    "https://m.tiktok.com/*",
+    "https://api.telegram.org/*",
+    "https://portal.vietcombank.com.vn/*",
+    "https://open.er-api.com/*",
+    "https://api.fxratesapi.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://tikwm.com/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://sync.stonkagency.vn/*",
+    "https://tool.stonkagency.vn/*",
+    "https://data.stonkagency.vn/*",
+    "https://zalo.stonkagency.vn/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://seller-vn.tiktok.com/*",
+        "https://seller.tiktok.com/*",
+        "https://affiliate.tiktok.com/*"
+      ],
+      "js": ["src/tiktok_file_export_content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://tool.stonkagency.vn/*",
+        "https://data.stonkagency.vn/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["src/app_sync_bridge.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://seller-vn.tiktok.com/*",
+        "https://seller.tiktok.com/*"
+      ],
+      "js": [
+        "src/seller_cookie_lite.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://seller-vn.tiktok.com/ads-creation*",
+        "https://seller-vn.tiktok.com/promotion/marketing-tools*",
+        "https://seller.tiktok.com/ads-creation*",
+        "https://seller.tiktok.com/promotion/marketing-tools*"
+      ],
+      "css": [
+        "styles/style.css",
+        "styles/stonk-theme.css"
+      ],
+      "js": [
+        "src/content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://shop.tiktok.com/workbench/live/*",
+        "https://shop.tiktok.com/streamer/live/*"
+      ],
+      "js": [
+        "src/live_sniffer_bridge.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://m.tiktok.com/*"
+      ],
+      "js": [
+        "src/tiktok_live_public_bridge.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://m.tiktok.com/*"
+      ],
+      "js": [
+        "vendor/stonk_video/assets/hook-tiktok.ts-zORaIwzi.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://m.tiktok.com/*"
+      ],
+      "js": [
+        "src/stonk_video_unlocker.js",
+        "vendor/stonk_video/assets/tiktok.ts-loader-B851c3SU.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/tiktok_file_export_page.js",
+        "src/page_sniffer.js",
+        "vendor/sheetjs/xlsx.full.min.js",
+        "assets/logo.png",
+        "assets/ads.png",
+        "assets/noti.webp",
+        "pages/dashboard.html",
+        "pages/auto_chat.html",
+        "pages/guide.html",
+        "src/dashboard.js",
+        "src/auto_chat.js",
+        "src/guide.js",
+        "styles/dashboard.css",
+        "styles/auto_chat.css",
+        "styles/stonk-theme.css",
+        "pages/login.html",
+        "src/login.js",
+        "styles/login.css"
+      ],
+      "matches": [
+        "https://seller-vn.tiktok.com/*",
+        "https://seller.tiktok.com/*",
+        "https://shop.tiktok.com/*",
+        "https://ads.tiktok.com/*",
+        "https://affiliate.tiktok.com/*"
+      ]
+    },
+    {
+      "resources": [
+        "vendor/stonk_video/icons/product-bag.svg",
+        "vendor/stonk_video/assets/i18n-a5_SKMfx.js",
+        "vendor/stonk_video/assets/tiktok.ts-CBN9w_yp.js",
+        "vendor/stonk_video/assets/hook-tiktok.ts-zORaIwzi.js"
+      ],
+      "matches": [
+        "https://www.tiktok.com/*",
+        "https://m.tiktok.com/*"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}

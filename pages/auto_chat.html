@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STONK Auto Chat LIVE</title>
+  <link rel="stylesheet" href="../styles/auto_chat.css">
+</head>
+<body>
+  <main class="auto-chat-shell">
+    <header class="topbar">
+      <div>
+        <h1>Auto Chat AI LIVE</h1>
+        <p id="shop-status">Đang đọc shop...</p>
+      </div>
+      <div class="top-actions">
+        <button id="btn-refresh" class="icon-btn" title="Làm mới dữ liệu">↻</button>
+        <button id="btn-clear-log" title="Dọn feed/log runtime, giữ cấu hình, API key và file sản phẩm">Dọn runtime</button>
+        <button id="btn-open-settings" title="Mở cấu hình Auto Chat">Cài đặt</button>
+        <button id="btn-stop" class="success-btn">Bật gửi</button>
+      </div>
+    </header>
+
+    <div id="settings-backdrop" class="settings-backdrop"></div>
+
+    <section class="grid">
+      <section class="panel purchase-panel">
+        <div class="panel-head">
+          <h2>Đã mua</h2>
+          <span id="purchase-count" class="pill">0</span>
+        </div>
+        <div id="purchase-list" class="purchase-list"></div>
+      </section>
+
+      <section class="panel config-panel">
+        <div class="panel-head">
+          <h2>Cấu hình AI</h2>
+          <div class="panel-actions">
+            <span id="run-status" class="pill off">Tắt</span>
+            <button id="btn-close-settings" class="icon-btn" title="Đóng cấu hình">×</button>
+          </div>
+        </div>
+        <div id="live-send-status" class="status-grid">
+          <span>Room: <b id="room-status">chưa có</b></span>
+          <span>Stream key: <b id="stream-key-status">chưa có</b></span>
+          <span>Gửi: <b id="send-mode-status">qua tab LIVE</b></span>
+        </div>
+        <div class="config-compact">
+          <label>Chế độ</label>
+          <select id="reply-mode">
+            <option value="suggest">Chỉ gợi ý</option>
+            <option value="auto_safe">Tự gửi an toàn</option>
+          </select>
+          <label><input id="enable-comments" type="checkbox" checked> Trả lời comment</label>
+          <label><input id="enable-events" type="checkbox" checked> Trả lời event</label>
+          <label>Cooldown/khách (giây)</label>
+          <input id="cooldown-user" type="number" min="10" max="600" value="75">
+          <label>Cooldown toàn bot (giây)</label>
+          <input id="cooldown-global" type="number" min="3" max="300" value="25">
+          <button id="btn-save-config">Lưu cấu hình</button>
+          <button id="btn-toggle-run">Bật bot</button>
+        </div>
+        <div class="module-timing">
+          <label>Delay chat</label>
+          <input id="delay-chat" type="number" min="0" max="60" value="0">
+          <label>Delay mua</label>
+          <input id="delay-purchase" type="number" min="0" max="60" value="0">
+          <label>Delay event</label>
+          <input id="delay-event" type="number" min="0" max="90" value="15">
+          <label>CD chat</label>
+          <input id="cooldown-chat" type="number" min="1" max="120" value="8">
+          <label>CD mua</label>
+          <input id="cooldown-purchase" type="number" min="1" max="120" value="4">
+          <label>CD event</label>
+          <input id="cooldown-event" type="number" min="5" max="300" value="25">
+        </div>
+        <div class="settings-import">
+          <div class="panel-head">
+            <h2>Base sản phẩm</h2>
+            <span id="base-status" class="pill">Chưa có</span>
+          </div>
+          <div class="base-controls">
+            <label>Shop ID</label>
+            <input id="shop-id" type="text" placeholder="Tự nhận hoặc nhập shop_id">
+            <button id="btn-use-live-shop">Dùng shop live</button>
+            <input id="product-file" type="file" accept=".xlsx,.xls,.json,.csv">
+            <button id="btn-parse-file">Đọc file</button>
+            <button id="btn-save-base" disabled>Lưu cho shop này</button>
+          </div>
+          <div id="base-preview" class="preview-box">Upload file all information của TikTok Seller Center.</div>
+        </div>
+        <details class="advanced-config">
+          <summary>Nâng cao: API, model, link live public</summary>
+          <label>Gemini API key backup</label>
+          <textarea id="gemini-key" rows="2" placeholder="mặc định hoặc nhập mỗi dòng 1 key"></textarea>
+          <div class="meta">Có thể nhập nhiều key, mỗi dòng 1 key. Bot tự đổi key khi quota.</div>
+          <label>Model thấp/nhanh</label>
+          <select id="gemini-model">
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-flash-latest">gemini-flash-latest</option>
+          </select>
+	          <label>Link TikTok LIVE public</label>
+	          <label><input id="auto-chat-lite-mode" type="checkbox" checked> Lite mode: không tự mở stream/iframe nặng</label>
+	          <label><input id="auto-open-live-tab" type="checkbox"> Tự mở tab live khi bật bot</label>
+	          <div class="live-link-row">
+            <input id="public-live-url" type="url" placeholder="https://www.tiktok.com/@shop/live">
+            <button id="btn-open-public-live">Mở nền</button>
+            <button id="btn-open-streamer-live" type="button" title="Mở tab quản lý LIVE TikTok Shop để bắt comment và gửi chat">Mở tab LIVE</button>
+          </div>
+          <div id="public-live-status" class="meta">Dùng để đọc comment từ trang TikTok public.</div>
+          <label>Nội dung ship</label>
+          <textarea id="shop-policy-ship" rows="2" placeholder="VD: Phí ship/freeship hiển thị theo TikTok khi bấm đặt hàng."></textarea>
+          <label>Nội dung đổi trả</label>
+          <textarea id="shop-policy-return" rows="2" placeholder="VD: Shop hỗ trợ đổi/trả theo chính sách TikTok nếu sản phẩm lỗi hoặc giao sai."></textarea>
+          <label>Ghi chú tư vấn riêng</label>
+          <textarea id="shop-policy-note" rows="2" placeholder="VD: Ưu tiên tư vấn sản phẩm đang ghim, nhắc khách bấm vào giỏ live."></textarea>
+        </details>
+      </section>
+
+      <section class="panel feed-panel comment-panel">
+        <div class="panel-head">
+          <div class="title-line">
+            <h2>Comment</h2>
+            <span id="comment-start-time" class="meta"></span>
+          </div>
+          <span id="comment-count" class="pill">0</span>
+        </div>
+        <div id="comment-list" class="feed-list"></div>
+      </section>
+
+      <section class="panel feed-panel event-panel">
+        <div class="panel-head">
+          <h2>Event</h2>
+          <span id="event-count" class="pill">0</span>
+        </div>
+        <div id="event-list" class="feed-list"></div>
+      </section>
+
+      <section class="panel decision-panel">
+        <div class="panel-head">
+          <h2>AI trả lời</h2>
+          <span class="pill">100 ký tự/tin</span>
+        </div>
+        <div id="process-log-list" class="process-log-list"></div>
+        <div id="decision-list" class="decision-list"></div>
+      </section>
+    </section>
+  </main>
+  <script src="../vendor/sheetjs/xlsx.full.min.js"></script>
+  <script src="../src/auto_chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STONK AI GMV V56.5.1</title>
+    <link rel="stylesheet" href="../styles/dashboard.css">
+    <link rel="stylesheet" href="../styles/stonk-theme.css">
+    <link rel="icon" href="../assets/icons/icon48.png">
+</head>
+
+<body>
+    <!-- JARVIS BACKGROUND EFFECTS -->
+    <style>
+        .v20-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .v20-shop-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .sync-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        #panel-main.hide-on-report {
+            display: none !important;
+        }
+
+        .rp-day-pill.active,
+        .global-day.active {
+            background: #a855f7 !important;
+            color: #fff !important;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+        }
+
+        .rp-day-pill,
+        .global-day {
+            background: rgba(100, 116, 139, 0.2) !important;
+            color: #94a3b8 !important;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .rp-global-activate-btn.active {
+            background: #22c55e !important;
+            color: #fff !important;
+            box-shadow: 0 0 15px rgba(34, 197, 94, 0.4);
+        }
+
+        .v20-sep {
+            height: 20px;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 8px;
+        }
+
+        .rp-toggle-wrap.mini {
+            padding: 2px;
+        }
+
+        .rp-toggle-wrap.mini .rp-toggle {
+            font-size: 9px;
+            padding: 4px 8px;
+            min-width: 60px;
+        }
+    </style>
+    <div class="v20-bg-effects">
+        <div class="bg-ring ring-1"></div>
+        <div class="bg-ring ring-2"></div>
+        <div class="bg-grid"></div>
+        <div class="bg-scanline"></div>
+        <div class="bg-glow"></div>
+    </div>
+    <!-- HEADER -->
+    <header class="dash-header">
+        <div class="dash-header-left">
+            <img src="../assets/icons/icon48.png" class="dash-logo-img" alt="Stonk">
+            <div>
+                <div class="dash-title">STONK AI GMV</div>
+                <div class="dash-subtitle"><span class="dash-version-pill">V56.5.1</span><span id="dash-header-username">...</span><span id="dash-license-badge" style="margin-left:6px;padding:1px 6px;border-radius:999px;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.35);color:#86efac;font-weight:800">...</span></div>
+            </div>
+            <div id="rp-realtime-clock"
+                style="flex:0 0 auto;font-family:monospace;font-size:15px;font-weight:800;color:#60a5fa;letter-spacing:2px;white-space:nowrap;padding:3px 12px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);border-radius:7px;">
+                00:00:00</div>
+            <span title="Chỉ Dashboard này được phép đổi cookie shop"
+                style="font-size:10px;font-weight:800;color:#4ade80;white-space:nowrap;padding:4px 9px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.35);border-radius:7px;">🔐 Cookie guard bật</span>
+        </div>
+        <div class="dash-header-right">
+            <div class="seller-theme-stack">
+                <button class="btn btn-secondary theme-toggle-btn" id="btn-theme-toggle" title="Đổi giao diện sáng/tối"
+                    style="padding:6px 10px"><span id="theme-toggle-icon">☀️</span><span id="theme-toggle-label">Tối</span></button>
+                <button class="btn btn-ghost" id="btn-open-seller" title="Mở trang Seller Ads hôm nay"
+                    style="padding:6px 10px">🛒 Seller Ads</button>
+            </div>
+            <select id="sel-auto-refresh" class="btn btn-secondary"
+                style="padding:5px 6px;cursor:pointer;border:1px solid var(--border)" title="Tự động tải lại">
+                <option value="0" selected>⏱ Tắt</option>
+                <option value="1">⏱ 1ph</option>
+                <option value="5">⏱ 5ph</option>
+                <option value="15">⏱ 15ph</option>
+                <option value="30">⏱ 30ph</option>
+            </select>
+            <button class="btn btn-secondary" id="btn-export" title="Xuất toàn bộ Shop ra file JSON"
+                style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.3);color:#10b981"><i
+                    class="fa-solid fa-file-export"></i><span class="toolbar-label"><b>Xuất</b><small>Dash này</small></span></button>
+            <button class="btn btn-primary" id="btn-import" title="Import file JSON shop"
+                style="background:rgba(5,150,105,0.2);border-color:rgba(5,150,105,0.4);color:#34d399"><i
+                    class="fa-solid fa-file-import"></i><span class="toolbar-label"><b>Nhập</b><small>file local</small></span></button>
+            <input type="file" id="file-input" multiple accept=".json" style="display:none">
+            <div class="v20-sep"></div>
+            <button class="btn btn-secondary" id="btn-sync-cloud-all" title="Lên Cloud (Upload)"
+                style="background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.3);color:#a78bfa;padding:6px 10px"><i
+                    class="fa-solid fa-cloud-arrow-up"></i> <span class="toolbar-label"><b>Lên</b><small>đẩy cloud</small></span></button>
+            <button class="btn btn-secondary" id="btn-cloud-download" title="Tải từ Cloud (Download)"
+                style="background:rgba(34,197,94,0.1);border-color:rgba(34,197,94,0.3);color:#4ade80;padding:6px 10px"><i
+                    class="fa-solid fa-cloud-arrow-down"></i> <span class="toolbar-label"><b>Về</b><small>lấy cloud</small></span></button>
+            <button class="btn btn-secondary" id="btn-open-alerts" aria-label="Cài đặt recap"
+                style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:#fca5a5;padding:6px 10px"><i
+                    class="fa-solid fa-bell"></i><span class="toolbar-label"><b>Recap</b><small>báo cáo</small></span></button>
+            <button class="btn btn-secondary" id="btn-clear-all" title="Xóa sạch dữ liệu (Reset)"
+                style="background:rgba(239,68,68,0.1);border-color:rgba(239,68,68,0.3);color:#f87171;padding:6px 10px"><i
+                    class="fa-solid fa-trash-can"></i> <span class="toolbar-label"><b>Xóa</b><small>reset data</small></span></button>
+            <button class="btn btn-secondary" id="btn-logout" title="Đăng xuất"
+                style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3);color:#fbbf24;padding:6px 10px"><i
+                    class="fa-solid fa-right-from-bracket"></i><span class="toolbar-label"><b>Thoát</b><small>đăng xuất</small></span></button>
+        </div>
+    </header>
+
+    <!-- TAB NAV -->
+    <div class="main-tab-nav" id="main-tab-nav">
+        <button class="main-tab-btn active" data-tab="main" id="tab-btn-main">🏪 Quản lý Shop</button>
+        <button class="main-tab-btn" data-tab="report" id="tab-btn-report">📤 Cài Đặt Gửi Báo Cáo <span class="tab-badge"
+                id="tab-report-badge"></span></button>
+        <button class="main-tab-btn" data-tab="admin" id="tab-btn-admin" style="display:none">👑 Master Admin</button>
+        <button class="main-tab-btn refresh-tab-btn" id="btn-refresh" title="Tải lại data tất cả shops">🔄 Refresh</button>
+        <button id="btn-open-guide"
+            style="background:linear-gradient(135deg,rgba(124,58,237,0.3),rgba(168,85,247,0.2));border:1px solid rgba(168,85,247,0.4);color:#c084fc;font-weight:700;border-radius:8px;padding:6px 16px;cursor:pointer;font-size:13px;transition:all 0.2s">📖
+            Hướng dẫn</button>
+        <!-- SEARCH BAR - chỉ hiện khi ở tab report -->
+        <div id="rp-search-wrap"
+            style="display:none;align-items:center;gap:8px;margin-left:16px;border-left:1px solid rgba(255,255,255,0.1);padding-left:16px">
+            <span style="font-size:10px;color:#94a3b8;white-space:nowrap;font-weight:700">🔍 Shop:</span>
+            <div style="position:relative">
+                <input type="text" id="rp-shop-search" placeholder="Tìm thương hiệu / shop..." autocomplete="off"
+                    style="width:220px;padding:4px 26px 4px 9px;border-radius:7px;border:1px solid rgba(99,102,241,0.35);background:rgba(30,27,75,0.8);color:#e2e8f0;font-size:11px;outline:none;transition:border-color 0.2s">
+                <button id="rp-shop-search-clear" title="Xóa"
+                    style="position:absolute;right:5px;top:50%;transform:translateY(-50%);background:none;border:none;color:#475569;cursor:pointer;font-size:12px;padding:0;line-height:1">✕</button>
+            </div>
+            <span id="rp-search-count" style="font-size:10px;color:#64748b;white-space:nowrap"></span>
+        </div>
+    </div>
+
+    <!-- PANEL ADMIN: Quản trị hệ thống (Chỉ admin) -->
+    <div id="panel-admin" style="display:none; padding:20px;">
+        <div class="v20-glass-panel" style="padding:25px; min-height:600px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+                <div>
+                    <h2 style="font-family:var(--font-head); font-size:24px; color:#fff; margin-bottom:5px;">👑 Hệ Thống
+                        Quản Trị Master</h2>
+                    <p style="color:var(--text-muted); font-size:13px;">Giám sát người dùng, quản lý shop tập trung và
+                        hỗ trợ kỹ thuật an toàn.</p>
+                </div>
+                <div style="display:flex; gap:10px;">
+                    <button class="btn btn-primary" id="btn-admin-refresh-users">🔄 Làm mới danh sách</button>
+                    <button class="btn btn-secondary" id="btn-admin-master-cookies" style="background:linear-gradient(90deg,#8b5cf6,#a855f7);border:none;font-weight:700">🌐 Master Cookie Manager</button>
+                    <button class="btn btn-secondary" id="btn-admin-add-user-toggle">➕ Thêm User mới</button>
+                </div>
+            </div>
+
+            <div id="admin-user-flow-grid" style="display:grid; grid-template-columns: 350px 1fr; gap:20px;">
+                <!-- Cột trái: Danh sách User -->
+                <div
+                    style="background:rgba(0,0,0,0.2); border:1px solid var(--border); border-radius:15px; overflow:hidden; display:flex; flex-direction:column;">
+                    <div
+                        style="padding:15px; background:rgba(137,48,255,0.1); border-bottom:1px solid var(--border); font-weight:800; color:var(--primary); font-size:12px; text-transform:uppercase; letter-spacing:0.05em;">
+                        👥 Danh sách người dùng
+                    </div>
+                    <div id="admin-user-list-container"
+                        style="flex:1; overflow-y:auto; max-height:650px; padding:10px;">
+                        <!-- User items render here -->
+                    </div>
+                </div>
+
+                <!-- Cột phải: Chi tiết User & Shops -->
+                <div id="admin-detail-view"
+                    style="background:rgba(255,255,255,0.02); border:1px solid var(--border); border-radius:15px; padding:20px; min-height:500px; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+                    <div id="admin-detail-empty" style="text-align:center; color:var(--text-muted);">
+                        <i class="fa-solid fa-users-viewfinder"
+                            style="font-size:48px; margin-bottom:20px; opacity:0.3;"></i>
+                        <p>Chọn một người dùng từ danh sách bên trái để xem chi tiết cửa hàng và hỗ trợ kỹ thuật.</p>
+                    </div>
+                    <div id="admin-detail-content" style="display:none; width:100%;">
+                        <!-- User specific shop list render here -->
+                    </div>
+                    <!-- Master Cookie Table Container -->
+                    <div id="admin-master-cookie-view" style="display:none; width:100%;">
+                        <!-- Master table renders here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANEL CHÍNH: Quản lý Shop -->
+    <div id="panel-main">
+        <!-- SUMMARY STATS STRIP -->
+        <div class="stats-strip" id="stats-row">
+            <div class="stat-chip"><span class="stat-chip-icon">🏪</span><span class="stat-chip-val purple"
+                    id="stat-shops">0</span><span class="stat-chip-label">Shops</span></div>
+            <div class="stat-chip"><span class="stat-chip-icon">📺</span><span class="stat-chip-val blue"
+                    id="stat-campaigns">0</span><span class="stat-chip-label">Camps</span></div>
+            <div class="stat-chip"><span class="stat-chip-icon">💰</span><span class="stat-chip-val red"
+                    id="stat-cost">0</span><span class="stat-chip-label">Chi phí</span></div>
+            <div class="stat-chip"><span class="stat-chip-icon">💵</span><span class="stat-chip-val green"
+                    id="stat-gmv">0</span><span class="stat-chip-label">Doanh thu</span></div>
+            <div class="stat-chip"><span class="stat-chip-icon">📊</span><span class="stat-chip-val"
+                    id="stat-roi">0</span><span class="stat-chip-label">ROI TB</span></div>
+            <div class="stat-chip"><span class="stat-chip-icon">📦</span><span class="stat-chip-val yellow"
+                    id="stat-orders">0</span><span class="stat-chip-label">Đơn</span></div>
+            <div class="stat-chip"><span class="stat-chip-icon">🎯</span><span class="stat-chip-val orange"
+                    id="stat-cpo">0</span><span class="stat-chip-label">CPO TB</span></div>
+        </div>
+
+        <!-- Row 3: Chỉ số Ads (Expanded) -->
+        <div class="ads-stats-row">
+            <div class="ads-stat-card cookie-error">
+                <div class="ads-card-icon">🍪</div>
+                <div class="ads-card-info">
+                    <span class="ads-card-total" id="stat-total-cookie-error">0</span>
+                    <span class="ads-card-label">TRẠNG THÁI</span>
+                </div>
+                <div class="ads-card-progress" id="stat-load-progress-wrap">
+                    <div class="ads-card-progress-head">
+                        <span id="stat-load-progress-label">Sẵn sàng</span>
+                        <span id="stat-load-progress-pct">0%</span>
+                    </div>
+                    <div class="ads-card-progress-shop" id="stat-load-progress-shop"></div>
+                    <div class="ads-card-progress-track">
+                        <div class="ads-card-progress-fill" id="stat-load-progress-fill"></div>
+                    </div>
+                </div>
+                <div class="ads-card-step-row">
+                    <div class="ads-card-alert" id="stat-cookie-alert">Sẵn sàng quét dữ liệu</div>
+                    <button class="ads-card-retry-btn" id="btn-retry-cookie-errors" type="button" title="Load lại các shop đang lỗi" disabled>↻ Lỗi</button>
+                </div>
+                <div class="ads-card-list" id="stat-detail-cookie-error"></div>
+            </div>
+            <div class="ads-stat-card fire">
+                <div class="ads-card-icon">🔥</div>
+                <div class="ads-card-info">
+                    <span class="ads-card-total" id="stat-total-fire">0</span>
+                    <span class="ads-card-label">GẦN HẾT NS</span>
+                </div>
+                <div class="ads-card-list" id="stat-detail-fire"></div>
+            </div>
+            <div class="ads-stat-card good">
+                <div class="ads-card-icon">📈</div>
+                <div class="ads-card-info">
+                    <span class="ads-card-total" id="stat-total-good-roi">0</span>
+                    <span class="ads-card-label">ROI NGON</span>
+                </div>
+                <div class="ads-card-list" id="stat-detail-good-roi"></div>
+            </div>
+            <div class="ads-stat-card strong">
+                <div class="ads-card-icon">🚀</div>
+                <div class="ads-card-info">
+                    <span class="ads-card-total" id="stat-total-strong">0</span>
+                    <span class="ads-card-label">SCALE/KHỎE</span>
+                </div>
+                <div class="ads-card-list" id="stat-detail-strong"></div>
+            </div>
+            <div class="ads-stat-card low">
+                <div class="ads-card-icon">📉</div>
+                <div class="ads-card-info">
+                    <span class="ads-card-total" id="stat-total-low-roi">0</span>
+                    <span class="ads-card-label">ROI THẤP</span>
+                </div>
+                <div class="ads-card-list" id="stat-detail-low-roi"></div>
+            </div>
+            <div class="ads-stat-card weak">
+                <div class="ads-card-icon">❄️</div>
+                <div class="ads-card-info">
+                    <span class="ads-card-total" id="stat-total-weak">0</span>
+                    <span class="ads-card-label">YẾU</span>
+                </div>
+                <div class="ads-card-list" id="stat-detail-weak"></div>
+            </div>
+        </div>
+
+        <!-- Row 4: Sorting & View Controls -->
+        <div
+            style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:10px; padding:0 4px">
+            <div
+                style="display:flex; gap:8px; align-items:center; background:rgba(255,255,255,0.03); padding:4px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.05)">
+                <span style="font-size:12px; color:rgba(255,255,255,0.5); font-weight:600">🔢 SẮP XẾP:</span>
+                <button class="btn btn-sm btn-ghost" id="btn-sort-name" style="font-size:11px">Tên</button>
+                <button class="btn btn-sm btn-ghost" id="btn-sort-active" style="font-size:11px">Hoạt động</button>
+                <button class="btn btn-sm btn-ghost active" id="btn-sort-gmv" style="font-size:11px">GMV</button>
+                <button class="btn btn-sm btn-ghost" id="btn-sort-roi" style="font-size:11px">ROI</button>
+                <button class="btn btn-sm btn-ghost" id="btn-sort-orders" style="font-size:11px">Đơn</button>
+            </div>
+            <div class="view-toggle">
+                <button class="btn btn-sm btn-ghost active" id="btn-view-cards" title="Card view">🃏 Cards</button>
+                <button class="btn btn-sm btn-ghost" id="btn-view-table" title="Table view">📋 Table</button>
+            </div>
+        </div>
+
+        <!-- SHOP CARDS GRID -->
+        <div class="shop-cards-grid" id="shop-cards-grid"></div>
+        <table class="shop-table" id="shop-table">
+            <thead>
+                <tr>
+                    <th data-col="index">#</th>
+                    <th data-col="name">Shop <span class="sort-icon">⇅</span></th>
+                    <th data-col="billingType">Loại TK <span class="sort-icon">⇅</span></th>
+                    <th data-col="balance" class="num">Balance <span class="sort-icon">⇅</span></th>
+                    <th data-col="credit" class="num">Credit <span class="sort-icon">⇅</span></th>
+                    <th data-col="threshold" class="num">Ngưỡng <span class="sort-icon">⇅</span></th>
+                    <th data-col="totalCost" class="num">Spend <span class="sort-icon">⇅</span></th>
+                    <th data-col="totalOrders" class="num">Đơn <span class="sort-icon">⇅</span></th>
+                    <th data-col="totalGmv" class="num">GMV <span class="sort-icon">⇅</span></th>
+                    <th data-col="roi" class="num">ROI <span class="sort-icon">⇅</span></th>
+                    <th data-col="cpo" class="num">CPO <span class="sort-icon">⇅</span></th>
+                    <th data-col="campaignCount" class="num">Camps</th>
+                    <th data-col="owner" style="width:80px">👤 Owner</th>
+                    <th data-col="updatedAt" style="width:100px">⏰ Cập nhật</th>
+                    <th data-col="status" style="width:70px">Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="shop-tbody"></tbody>
+        </table>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="empty-state">
+        <div class="empty-state-icon">🏪</div>
+        <div class="empty-state-text">Chưa có shop nào</div>
+        <div class="empty-state-hint">Import file JSON từ nút 📤 Xuất Shop trên panel Stonk ở mỗi profile Chrome</div>
+    </div>
+    </div><!-- /panel-main -->
+
+    <!-- PANEL BÁO CÁO ZALO -->
+    <div id="panel-report" style="display:none">
+        <div class="report-toolbar">
+            <div class="report-toolbar-left">
+                <span class="report-title">📊 Báo Cáo Doanh Thu → Zalo</span>
+                <span class="report-hint">Cấu hình nhóm Zalo & doanh thu mục tiêu cho từng shop, sau đó tải dữ liệu và
+                    preview trước khi gửi.</span>
+            </div>
+            <div class="report-toolbar-right">
+                <div class="rp-global-toggles"
+                    style="display:flex;gap:12px;align-items:center;background:rgba(255,255,255,0.03);padding:6px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.08)">
+                    <span style="font-size:11px;color:#22c55e;font-weight:900;white-space:nowrap;letter-spacing:1px">🚀
+                        KÍCH HOẠT:</span>
+                    <label class="rp-toggle-wrap mini" title="Kích hoạt Zalo toàn cục">
+                        <input type="checkbox" id="check-rp-global-zalo" />
+                        <span class="rp-toggle blue" style="font-size:10px;padding:2px 8px">ZALO</span>
+                    </label>
+                    <label class="rp-toggle-wrap mini" title="Kích hoạt Sheets toàn cục">
+                        <input type="checkbox" id="check-rp-global-sheet" />
+                        <span class="rp-toggle green" style="font-size:10px;padding:2px 8px">SHEET</span>
+                    </label>
+                    <label class="rp-toggle-wrap mini" title="Kích hoạt gửi Tổng Sheet toàn cục">
+                        <input type="checkbox" id="check-rp-global-summary-sheet" />
+                        <span class="rp-toggle green" style="font-size:10px;padding:2px 8px">TỔNG SHEET</span>
+                    </label>
+                    <label class="rp-toggle-wrap mini" title="Kích hoạt Telegram toàn cục">
+                        <input type="checkbox" id="check-rp-global-tg" />
+                        <span class="rp-toggle purple" style="font-size:10px;padding:2px 8px">TELE</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEW ROW: TOOLBAR TOOLS -->
+        <div
+            style="display:flex;gap:10px;align-items:center;padding:8px 24px;background:rgba(10,14,20,0.4);border-bottom:1px solid var(--border);flex-wrap:wrap">
+            <div style="display:flex;gap:8px;align-items:center">
+                <button class="btn btn-secondary btn-sm" id="btn-rp-manage-shops"
+                    style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1)">⚙️ Hiển thị</button>
+                <button class="btn btn-secondary btn-sm" id="btn-rp-cloud-sync"
+                    style="background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.2);color:#a78bfa">☁️ Cloud
+                    Sync</button>
+                <button class="btn btn-secondary btn-sm" id="btn-rp-toggle-global-config"
+                    style="background:rgba(14,165,233,0.10);border-color:rgba(14,165,233,0.24);color:#7dd3fc">⚙️ Cấu hình chung</button>
+                <button class="btn btn-secondary btn-sm" id="btn-rp-toggle-bg-logs"
+                    style="background:rgba(251,191,36,0.10);border-color:rgba(251,191,36,0.24);color:#facc15">📋 Nhật ký</button>
+            </div>
+            <div class="v20-sep"></div>
+            <div
+                style="display:flex; gap:8px; align-items:center; background:rgba(255,255,255,0.03); padding:4px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.05)">
+                <span style="font-size:11px; color:rgba(255,255,255,0.5)">🔢 LỌC:</span>
+                <button class="btn btn-sm btn-ghost active" id="btn-rp-sort-name" style="font-size:11px">Tên</button>
+                <button class="btn btn-sm btn-ghost" id="btn-rp-sort-active" style="font-size:11px">Hoạt động</button>
+                <button class="btn btn-sm btn-ghost" id="btn-rp-sort-gmv" style="font-size:11px">GMV</button>
+                <button class="btn btn-sm btn-ghost" id="btn-rp-sort-roi" style="font-size:11px">ROI</button>
+                <button class="btn btn-sm btn-ghost" id="btn-rp-sort-orders" style="font-size:11px">Đơn</button>
+            </div>
+            <div class="v20-sep"></div>
+            <div style="display:flex;gap:8px;align-items:center">
+                <button class="btn btn-secondary btn-sm" id="btn-rp-import">📥 Nhập</button>
+                <button class="btn btn-secondary btn-sm" id="id-rp-export-all">📤 Xuất</button>
+                <button class="btn btn-secondary btn-sm" id="btn-rp-bulk-config"
+                    style="background:rgba(14,165,233,0.12);border-color:rgba(14,165,233,0.3);color:#7dd3fc">🧾
+                    Điền ID theo shop</button>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+                <button class="btn btn-primary" id="btn-rp-refresh-all"
+                    style="padding:4px 16px;font-weight:800;font-size:12px">🔄 TẢI LẠI TẤT CẢ (TUẦN TỰ)</button>
+            </div>
+        </div>
+
+        <div class="rp-global-config" hidden>
+            <section class="rp-global-panel rp-global-zalo">
+                <div class="rp-global-head">
+                    <span>🔷 Zalo</span>
+                    <div class="rp-head-actions">
+                        <button class="btn btn-primary btn-sm" id="btn-rp-send-all-zalo">📤 Gửi tất cả Zalo</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-test-server" hidden>⚡ Test</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-apply-zalo">✅ Áp dụng</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-toggle-all-shop" title="Ẩn/Hiện phần dữ liệu Cửa hàng tổng của tất cả shop">👁️ Dữ liệu</button>
+                    </div>
+                </div>
+                <div class="rp-global-grid rp-global-grid-zalo">
+                    <label class="rp-field"><span>Server Zalo</span><input type="text" id="rp-global-zalo-server" class="rp-input" placeholder="mặc định" /></label>
+                    <label class="rp-field"><span><input type="checkbox" id="rp-global-zalo-user-on" checked> ID 1</span><input type="text" id="rp-global-zalo-user" class="rp-input" data-rp-sensitive="1" placeholder="Zalo User ID" /></label>
+                    <label class="rp-field"><span><input type="checkbox" id="rp-global-zalo-group-on" checked> ID 2</span><input type="text" id="rp-global-zalo-group" class="rp-input" data-rp-sensitive="1" placeholder="Zalo Group ID" /></label>
+                    <label class="rp-field"><span>Giờ</span><input type="time" id="rp-global-zalo-time" class="rp-input" value="08:30" lang="en-GB" step="60" /></label>
+                    <label class="rp-field"><span>Lặp lại</span><input type="text" id="rp-global-zalo-extra" class="rp-input" placeholder="12:00, 18:00..." /></label>
+                </div>
+            </section>
+
+            <section class="rp-global-panel rp-global-telegram">
+                <div class="rp-global-head">
+                    <span>📨 Telegram</span>
+                    <div class="rp-head-actions">
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-tele-all">📤 Gửi tất cả Tele</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-apply-tg">✅ Áp dụng</button>
+                    </div>
+                </div>
+                <div class="rp-global-grid rp-global-grid-5">
+                    <label class="rp-field"><span>Bot Token</span><input type="text" id="rp-global-tg-token" class="rp-input" data-rp-sensitive="1" placeholder="Bot Token (BotFather)" /></label>
+                    <label class="rp-field"><span><input type="checkbox" id="rp-global-tg-chatid-on" checked> ID 1</span><input type="text" id="rp-global-tg-chatid" class="rp-input" data-rp-sensitive="1" placeholder="ID cá nhân/nhóm" /></label>
+                    <label class="rp-field"><span><input type="checkbox" id="rp-global-tg-chatid2-on" checked> ID 2</span><input type="text" id="rp-global-tg-chatid2" class="rp-input" data-rp-sensitive="1" placeholder="ID phụ" /></label>
+                    <label class="rp-field"><span>Giờ</span><input type="time" id="rp-global-tg-time" class="rp-input" value="08:30" lang="en-GB" step="60" /></label>
+                    <label class="rp-field"><span>Lặp lại</span><input type="text" id="rp-global-tg-extra" class="rp-input" placeholder="11:00, 15:00..." /></label>
+                </div>
+            </section>
+
+            <section class="rp-global-panel rp-global-sheet">
+                <div class="rp-global-head">
+                    <span>📊 Google Sheets</span>
+                    <div class="rp-head-actions">
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-sheets-all">📤 Gửi tất cả Sheet</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-summary-sheets-all">📤 Gửi tất cả Tổng Sheet</button>
+                        <button class="btn btn-primary btn-sm" id="btn-rp-sheets-both-all">📤 Gửi cả 2</button>
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-apply-sheets-url">✅ Áp dụng</button>
+                    </div>
+                </div>
+                <div class="rp-global-grid rp-global-grid-3">
+                    <label class="rp-field"><span>Apps Script URL</span><input type="text" id="rp-global-sheets-url" class="rp-input" data-rp-sensitive="1" placeholder="https://script.google.com/macros/s/..." /></label>
+                    <label class="rp-field"><span>Giờ</span><input type="time" id="rp-global-sheets-time" class="rp-input" value="08:30" lang="en-GB" step="60" /></label>
+                    <label class="rp-field"><span>Lặp lại</span><input type="text" id="rp-global-sheets-extra" class="rp-input" placeholder="10:00, 14:00..." /></label>
+                </div>
+            </section>
+
+            <section class="rp-global-panel rp-global-schedule">
+                <div class="rp-global-head">
+                    <span>⏰ Lịch gửi & tải all kênh</span>
+                    <div class="rp-head-actions">
+                        <button class="btn btn-primary btn-sm" id="btn-rp-send-all">📤 Gửi tất cả 3 kênh</button>
+                        <span id="rp-next-run-countdown">Đang kiểm tra...</span>
+                    </div>
+                </div>
+                <div class="rp-global-grid rp-global-grid-all">
+                    <label class="rp-field"><span>Giờ gửi</span><input type="time" id="rp-global-time" class="rp-input" value="08:30" lang="en-GB" step="60" /></label>
+                    <label class="rp-field"><span>Lặp lại</span><input type="text" id="rp-global-send-extra" class="rp-input" placeholder="12:00, 18:00..." /></label>
+                    <div class="rp-field rp-channel-apply"><span>Áp dụng giờ cho</span><div class="rp-channel-apply-row">
+                        <label><input type="checkbox" id="rp-apply-time-zalo" checked> Zalo</label>
+                        <label><input type="checkbox" id="rp-apply-time-tg" checked> Tele</label>
+                        <label><input type="checkbox" id="rp-apply-time-sheet" checked> Sheet</label>
+                    </div></div>
+                    <div class="rp-field days"><span>Ngày gửi</span><div id="rp-global-days">
+                        <button class="rp-day-pill global-day active" data-val="1">T2</button><button class="rp-day-pill global-day active" data-val="2">T3</button><button class="rp-day-pill global-day active" data-val="3">T4</button><button class="rp-day-pill global-day active" data-val="4">T5</button><button class="rp-day-pill global-day active" data-val="5">T6</button><button class="rp-day-pill global-day active" data-val="6">T7</button><button class="rp-day-pill global-day active" data-val="0">CN</button>
+                    </div></div>
+                    <button class="btn btn-secondary" id="btn-rp-apply-schedule">✅ Áp dụng lịch</button>
+                    <label class="rp-field compact"><span>Delay</span><input type="number" id="rp-global-delay" min="0" max="120" value="3" /></label>
+                    <label class="rp-field compact"><span>Timeout</span><input type="number" id="rp-global-timeout" min="10" max="300" value="60" /></label>
+                    <label class="rp-field check"><input type="checkbox" id="rp-auto-load-before-send" checked><span>Tự tải mới trước khi gửi hàng loạt</span></label>
+                    <span id="rp-bg-alarm-status">⏰ Alarm: đang kiểm tra...</span>
+                </div>
+            </section>
+
+            <section class="rp-global-panel rp-global-currency">
+                <div class="rp-global-head">
+                    <span>💱 Tỷ giá báo cáo</span>
+                    <div class="rp-head-actions">
+                        <span id="rp-currency-status" style="font-size:10px;color:#94a3b8">Đang kiểm tra...</span>
+                        <button class="btn btn-secondary btn-sm" id="btn-rp-currency-refresh">↻ Cập nhật tỷ giá</button>
+                        <button class="btn btn-primary btn-sm" id="btn-rp-currency-save">💾 Lưu tỷ giá tay</button>
+                    </div>
+                </div>
+                <div class="rp-global-grid rp-global-grid-all">
+                    <label class="rp-field compact"><span>Tự cập nhật</span><input type="number" id="rp-currency-hours" min="1" max="168" value="24" /></label>
+                    <label class="rp-field compact"><span>VCB</span><input type="text" id="rp-currency-vcb-type" class="rp-input" value="Transfer" readonly /></label>
+                    <label class="rp-field compact"><span>Mã tiền</span><input type="text" id="rp-currency-new-code" class="rp-input" placeholder="USD" maxlength="8" /></label>
+                    <label class="rp-field compact"><span>Tỷ giá tay</span><input type="number" id="rp-currency-new-rate" class="rp-input" min="0" step="0.01" placeholder="26300" /></label>
+                    <button class="btn btn-secondary" id="btn-rp-currency-add" type="button">+ Thêm</button>
+                    <div class="rp-field" style="grid-column:1/-1">
+                        <span>Bảng tỷ giá đang dùng</span>
+                        <div id="rp-currency-table" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- BACKGROUND LOGS (VPS DIAGNOSTICS) -->
+        <div class="rp-bg-logs-wrap" hidden>
+            <div class="rp-bg-logs-header">
+                <span class="rp-bg-logs-title">📋 NHẬT KÝ CHẠY NGẦM (VPS 24/7)</span>
+                <div style="display:flex;gap:6px;align-items:center">
+                    <button class="btn btn-sm btn-secondary" id="btn-rp-stop-reset" title="Dừng task hiện tại và xóa trạng thái loading/lock cũ, không xóa shop hoặc cấu hình"><i class="fa-solid fa-stop"></i> Dừng / Reset</button>
+                    <button class="btn btn-sm btn-ghost" id="btn-rp-clear-bg-logs" style="font-size:9px;opacity:0.6">Dọn dẹp</button>
+                </div>
+            </div>
+            <div class="rp-bg-logs-content" id="rp-bg-logs-content">
+                <div style="padding:10px;color:var(--text-dim);text-align:center">Chưa có nhật ký hoạt động ngầm...
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="report-shop-list" id="rp-shop-list">
+            <!-- Các shop card báo cáo sẽ render vào đây -->
+        </div>
+
+        <!-- PREVIEW MODAL -->
+        <div class="rp-modal-overlay" id="rp-preview-modal" style="display:none">
+            <div class="rp-modal">
+                <div class="rp-modal-header">
+                    <span class="rp-modal-title" id="rp-modal-shop-name">Preview tin nhắn</span>
+                    <button class="btn btn-ghost rp-modal-close" id="rp-modal-close">✕</button>
+                </div>
+                <div class="rp-modal-body">
+                    <pre class="rp-msg-preview" id="rp-msg-preview"></pre>
+                </div>
+                <div class="rp-modal-footer">
+                    <button class="btn btn-secondary" id="rp-copy-msg">📋 Copy</button>
+                    <button class="btn btn-primary" id="rp-confirm-send">📤 Xác nhận gửi Zalo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BULK SHOP CONFIG MODAL -->
+        <div class="rp-modal-overlay" id="rp-bulk-config-modal" style="display:none">
+            <div class="rp-modal rp-bulk-config-modal">
+                <div class="rp-modal-header">
+                    <div>
+                        <span class="rp-modal-title">🧾 Điền ID theo từng shop</span>
+                        <div class="rp-bulk-config-hint">Chỉ thêm cách nhập nhanh. File Excel .xlsx có sẵn cột, map theo oec_seller_id / seller_id;
+                            dữ liệu vẫn lưu vào cấu hình Report từng shop như các card bên dưới.</div>
+                    </div>
+                    <button class="btn btn-ghost rp-modal-close" id="rp-bulk-config-close">✕</button>
+                </div>
+                <div class="rp-modal-body rp-bulk-config-body">
+                    <div class="rp-bulk-config-tools">
+                        <span id="rp-bulk-config-count">0 shop</span>
+                        <span>Tele: Bot Token / ID 1 / ID 2 / Topic</span>
+                        <span>Zalo: Nhóm / Cá nhân</span>
+                        <span>Sheet: Apps Script URL</span>
+                        <button class="btn btn-secondary btn-sm" id="rp-bulk-config-export" type="button">⬇ Xuất XLSX</button>
+                        <button class="btn btn-secondary btn-sm" id="rp-bulk-config-import" type="button">⬆ Nhập XLSX</button>
+                        <input type="file" id="rp-bulk-config-file" accept=".xlsx,.tsv,.txt,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/tab-separated-values,text/plain,text/csv" style="display:none">
+                    </div>
+                    <div class="rp-bulk-config-table-wrap">
+                        <table class="rp-bulk-config-table">
+                            <thead>
+                                <tr>
+                                    <th class="rp-bulk-config-index-col" style="width:42px">#</th>
+                                    <th class="rp-bulk-config-shop-col" style="width:220px">Shop</th>
+                                    <th style="width:230px">Bot Token</th>
+                                    <th style="width:130px">Tele ID 1</th>
+                                    <th style="width:130px">Tele ID 2</th>
+                                    <th style="width:110px">Topic</th>
+                                    <th style="width:145px">Zalo nhóm</th>
+                                    <th style="width:145px">Zalo cá nhân</th>
+                                    <th style="width:320px">Sheet URL</th>
+                                    <th style="width:145px">Doanh thu MT</th>
+                                    <th style="width:115px">Ads MT %</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rp-bulk-config-tbody">
+                                <tr>
+                                    <td colspan="11" class="rp-bulk-config-empty">Chưa có shop để cấu hình</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="rp-modal-footer">
+                    <button class="btn btn-secondary" id="rp-bulk-config-refresh">↻ Nạp lại bảng</button>
+                    <button class="btn btn-primary" id="rp-bulk-config-save">💾 Lưu cấu hình</button>
+                </div>
+            </div>
+        </div>
+    </div><!-- /panel-report -->
+
+    <!-- CAMPAIGN PANEL (bottom popup) -->
+    <div class="camp-panel" id="camp-panel">
+        <div class="camp-panel-header" id="camp-panel-header">
+            <div class="camp-panel-title">
+                <span id="camp-panel-shop-name">—</span>
+                <span class="camp-panel-badge" id="camp-panel-badge"></span>
+                <span id="camp-panel-status-summary"
+                    style="font-size:11px; color:var(--text-dim); margin-left:12px; font-weight:normal;"></span>
+            </div>
+            <div class="camp-panel-actions">
+                <button class="btn btn-sm btn-secondary" id="camp-panel-refresh">🔄 Refresh</button>
+                <button class="btn btn-sm btn-ghost" id="camp-panel-close">✕</button>
+            </div>
+        </div>
+        <div class="camp-panel-body" id="camp-panel-body">
+            <div class="camp-panel-loading">⏳ Đang tải campaigns...</div>
+        </div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+        <span id="status-text">Sẵn sàng</span>
+        <span id="status-time"></span>
+    </div>
+
+    <!-- MODAL: QUẢN LÝ HIỂN THỊ SHOP -->
+    <div id="modal-manage-shops" class="modal" style="display:none">
+        <div class="modal-content" style="max-width:500px">
+            <div class="modal-header">
+                <h3>⚙️ Quản lý hiển thị Shop</h3>
+                <span class="close" id="close-manage-shops">&times;</span>
+            </div>
+            <div class="modal-body" style="max-height:400px;overflow-y:auto">
+                <p style="font-size:12px;color:rgba(255,255,255,0.6);margin-bottom:12px">Chọn các shop bạn muốn hiển thị
+                    trên Dashboard chính.</p>
+                <div id="manage-shops-list" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+            <div class="modal-footer"
+                style="padding-top:16px;border-top:1px solid rgba(255,255,255,0.1);display:flex;gap:10px">
+                <button class="btn btn-secondary" id="btn-manage-select-all" style="flex:1">Chọn tất cả</button>
+                <button class="btn btn-outline-danger" id="btn-manage-delete"
+                    style="flex:1;border-color:rgba(239,68,68,0.3);color:#ef4444">🗑 Xóa Shop</button>
+                <button class="btn btn-primary" id="btn-manage-save" style="flex:1.5">Lưu hiển thị</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CÀI ĐẶT HẠ TẦNG THÔNG BÁO -->
+    <div id="modal-alert-settings" class="modal" style="display:none">
+        <div class="modal-content" style="max-width:480px">
+            <div class="modal-header">
+                <h3>⚙️ Cấu hình Hạ tầng Thông báo</h3>
+                <span class="close" id="close-alert-settings">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div
+                    style="background:rgba(59,130,246,0.05); border:1px solid rgba(59,130,246,0.2); border-radius:10px; padding:15px; margin-bottom:15px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                        <span style="font-size:13px; font-weight:800; color:#fff;">⚡ Quick Recap hằng ngày</span>
+                        <label
+                            style="display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(59,130,246,0.1);cursor:pointer">
+                            <input type="checkbox" id="alert-recap-enabled" style="cursor:pointer">
+                            <span style="font-size:11px;font-weight:800;color:#7dd3fc">BẬT</span>
+                        </label>
+                    </div>
+                    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap">
+                        <input type="text" id="alert-recap-times" class="rp-input" placeholder="11:45, 23:15"
+                            style="flex:1;min-width:220px; font-size:12px; padding:4px 8px;">
+                        <button class="btn btn-secondary btn-sm" id="btn-send-quick-recap-now"
+                            style="white-space:nowrap;background:rgba(59,130,246,0.14);border-color:rgba(59,130,246,0.32);color:#7dd3fc">🚀
+                            Gửi recap ngay</button>
+                    </div>
+                    <p style="font-size:11px; color:#94a3b8; line-height:1.4;">
+                        • Telegram/Zalo có 3 chế độ: Mặc định, Điền tay, hoặc Tắt.
+                        <br>• Có thể nhập nhiều giờ, cách nhau bằng dấu phẩy.
+                        <br>• Nếu Report đang auto/manual chạy thì recap sẽ tự bỏ qua.
+                        <br>• Đến giờ sẽ gọi lại data theo luồng Dashboard trong ngày.
+                        <br>• Gộp 1 tin, nhưng mỗi shop tách 2-3 dòng để dễ đọc trên Zalo/Telegram.
+                        <br>• Format: tên shop / DT + đơn + Ads / ROI + Dư / camp khác 0.
+                    </p>
+                    <div id="alert-recap-last-status"
+                        style="margin-top:10px;padding:10px 12px;border-radius:8px;background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.15);font-size:11px;color:#cbd5e1;line-height:1.5">
+                        Chưa có lịch sử recap.
+                    </div>
+                </div>
+
+                <div
+                    style="background:rgba(168,85,247,0.05);border:1px solid rgba(168,85,247,0.22);border-radius:10px;padding:15px;margin-bottom:15px;">
+                    <div style="font-size:12px;font-weight:800;color:#d8b4fe;margin-bottom:8px;">
+                        📝 NỘI DUNG KÈM REPORT THEO NGÀY
+                    </div>
+                    <textarea id="alert-report-note-text" class="rp-input" rows="4" maxlength="1200"
+                        placeholder="Nhập nội dung cần gửi kèm cuối báo cáo..."
+                        style="width:100%;resize:vertical;min-height:76px;line-height:1.45;margin-bottom:9px;"></textarea>
+                    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                        <span style="font-size:11px;color:#94a3b8;margin-right:2px;">Ngày gửi kèm:</span>
+                        <label class="alert-report-note-day"><input type="checkbox" value="1">T2</label>
+                        <label class="alert-report-note-day"><input type="checkbox" value="2">T3</label>
+                        <label class="alert-report-note-day"><input type="checkbox" value="3">T4</label>
+                        <label class="alert-report-note-day"><input type="checkbox" value="4">T5</label>
+                        <label class="alert-report-note-day"><input type="checkbox" value="5">T6</label>
+                        <label class="alert-report-note-day"><input type="checkbox" value="6">T7</label>
+                        <label class="alert-report-note-day"><input type="checkbox" value="0">CN</label>
+                    </div>
+                    <p style="font-size:11px;color:#94a3b8;line-height:1.4;margin-top:8px;">
+                        Nội dung chỉ được nối vào cuối Report trong các ngày đã chọn. Để trống nội dung hoặc bỏ chọn toàn bộ ngày để tắt.
+                    </p>
+                </div>
+
+                <!-- Telegram Config -->
+                <div style="margin-bottom:15px;">
+                    <div
+                        style="font-size:12px; font-weight:800; color:#60a5fa; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-brands fa-telegram"></i> TELEGRAM RECAP (Ưu tiên tại đây)
+                    </div>
+                    <select id="alert-tg-mode" class="rp-input" style="width:100%; margin-bottom:6px;">
+                        <option value="default">Mặc định</option>
+                        <option value="manual">Điền tay</option>
+                        <option value="off">Tắt</option>
+                    </select>
+                    <input type="text" id="alert-tg-token" class="rp-input" placeholder="mặc định"
+                        style="width:100%; margin-bottom:6px;">
+                    <div style="display:flex; gap:6px;">
+                        <input type="text" id="alert-tg-chatid" class="rp-input" placeholder="mặc định"
+                            style="flex:1;">
+                        <input type="text" id="alert-tg-chatid2" class="rp-input" placeholder="Chat ID 2 (Nhóm)"
+                            style="flex:1;">
+                    </div>
+                </div>
+
+                <!-- Zalo Config -->
+                <div>
+                    <div
+                        style="font-size:12px; font-weight:800; color:#22c55e; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+                        <i class="fa-solid fa-comments"></i> ZALO RECAP (Ưu tiên tại đây)
+                    </div>
+                    <select id="alert-zalo-mode" class="rp-input" style="width:100%; margin-bottom:6px;">
+                        <option value="default">Mặc định</option>
+                        <option value="manual">Điền tay</option>
+                        <option value="off">Tắt</option>
+                    </select>
+                    <input type="text" id="alert-zalo-server" class="rp-input"
+                        placeholder="mặc định" style="width:100%; margin-bottom:6px;">
+                    <div style="display:flex; gap:6px;">
+                        <input type="text" id="alert-zalo-user" class="rp-input" placeholder="Người nhận (User ID)"
+                            style="flex:1;">
+                        <input type="text" id="alert-zalo-group" class="rp-input" placeholder="Nhóm nhận (Group ID)"
+                            style="flex:1;">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer" style="padding-top:16px; border-top:1px solid rgba(255,255,255,0.1);">
+                <button class="btn btn-primary" id="btn-save-alerts" style="width:100%; font-weight:800;">LƯU CẤU HÌNH
+                    HẠ TẦNG</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .v20-alert-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 5px;
+        }
+
+        .v20-alert-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 2px 8px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            font-size: 10px;
+            font-weight: 800;
+            user-select: none;
+        }
+
+        .v20-alert-item.on {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.3);
+            color: #c084fc;
+        }
+
+        .v20-alert-item.off {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.2);
+            filter: grayscale(1);
+        }
+
+        .v20-alert-item:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+    </style>
+
+    <script src="../src/dashboard.js"></script>
+    <script src="../src/report.js"></script>
+
+    <!-- MODAL: HƯỚNG DẪN SọNG -->
+    <div id="modal-guide"
+        style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);overflow-y:auto">
+        <div
+            style="max-width:720px;margin:40px auto;background:linear-gradient(135deg,#0f172a,#1e1b4b);border:1px solid rgba(168,85,247,0.3);border-radius:16px;padding:32px;position:relative">
+            <button id="btn-close-guide"
+                style="position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;border-radius:8px;padding:4px 12px;cursor:pointer;font-size:18px">×</button>
+            <h2 style="color:#c084fc;font-size:20px;font-weight:900;margin:0 0 6px">📖 Hướng dẫn sử dụng</h2>
+            <p style="color:#64748b;font-size:12px;margin:0 0 24px">STONK AI GMV V56.5.1 &mdash; Cài đặt báo cáo tự động
+            </p>
+
+            <!-- ZALO -->
+            <div
+                style="background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);border-radius:12px;padding:20px;margin-bottom:16px">
+                <div style="font-size:13px;font-weight:800;color:#c084fc;margin-bottom:12px">📱 Cách lấy ZALO ID (Nhóm
+                    &amp; Cá nhân)</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <div style="font-size:11px;font-weight:700;color:#a855f7;margin-bottom:6px">👥 ID Nhóm Zalo
+                        </div>
+                        <ol style="font-size:11px;color:#94a3b8;margin:0;padding-left:16px;line-height:1.8">
+                            <li>Mở ứng dụng <b>Zalo</b> trên điện thoại</li>
+                            <li>Vào <b>Nhóm Zalo</b> muốn nhận báo cáo</li>
+                            <li>Nhấn vào tên nhóm → <b>Thông tin nhóm</b></li>
+                            <li>Copy <b>Link nhóm</b> → ID là con số dài cuối URL</li>
+                        </ol>
+                        <div
+                            style="margin-top:8px;background:#0f172a;border-radius:6px;padding:6px 10px;font-size:10px;color:#60a5fa;font-family:monospace">
+                            Zalo.me/g/<b style="color:#c084fc">1234567890123456789</b></div>
+                    </div>
+                    <div>
+                        <div style="font-size:11px;font-weight:700;color:#60a5fa;margin-bottom:6px">👤 ID Cá nhân Zalo
+                        </div>
+                        <ol style="font-size:11px;color:#94a3b8;margin:0;padding-left:16px;line-height:1.8">
+                            <li>Mở <b>Zalo</b> → vào trang cá nhân của người nhận</li>
+                            <li>Nhấn <b>Chia sẻ trang cá nhân</b></li>
+                            <li>Copy link → ID là con số sau <code style="color:#c084fc">/</code></li>
+                            <li>Hoặc hỏi trực tiếp Stonk support để lấy ID</li>
+                        </ol>
+                        <div
+                            style="margin-top:8px;background:#0f172a;border-radius:6px;padding:6px 10px;font-size:10px;color:#60a5fa;font-family:monospace">
+                            Zalo.me/<b style="color:#c084fc">8841929541650534</b></div>
+                    </div>
+                </div>
+                <div
+                    style="margin-top:12px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:10px;font-size:11px;color:#fca5a5">
+                    ⚠️ <b>Lưu ý:</b> Ô Server Zalo để <code style="color:#f87171">mặc định</code> sẽ dùng relay Stonk.
+                    Chỉ điền URL riêng khi bạn tự vận hành server Zalo.
+                </div>
+            </div>
+
+            <!-- TELEGRAM -->
+            <div
+                style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:12px;padding:20px;margin-bottom:16px">
+                <div style="font-size:13px;font-weight:800;color:#60a5fa;margin-bottom:12px">📨 Cách lấy TELEGRAM Chat
+                    ID &amp; Bot Token</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                    <div>
+                        <div style="font-size:11px;font-weight:700;color:#60a5fa;margin-bottom:6px">🤖 Tạo Bot &amp; lấy
+                            Token</div>
+                        <ol style="font-size:11px;color:#94a3b8;margin:0;padding-left:16px;line-height:1.8">
+                            <li>Mở Telegram, tìm <b>@BotFather</b></li>
+                            <li>Gõ <code style="color:#60a5fa">/newbot</code> → đặt tên bot</li>
+                            <li>BotFather gửi lại <b>Token</b> (dạng 1234:ABC...)</li>
+                            <li>Copy token đó vào ô <b>Bot Token</b></li>
+                        </ol>
+                    </div>
+                    <div>
+                        <div style="font-size:11px;font-weight:700;color:#60a5fa;margin-bottom:6px">🔢 Lấy Chat ID</div>
+                        <ol style="font-size:11px;color:#94a3b8;margin:0;padding-left:16px;line-height:1.8">
+                            <li>Tìm <b>@userinfobot</b> trên Telegram</li>
+                            <li>Gõ <code style="color:#60a5fa">/start</code> → bot trả lại ID của bạn</li>
+                            <li>Với Nhóm: Thêm bot vào nhóm → gõ <code>/id</code></li>
+                            <li>ID nhóm bắt đầu bằng dấu <code>-100...</code></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GOOGLE SHEETS -->
+            <div
+                style="background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:12px;padding:20px;margin-bottom:16px">
+                <div style="font-size:13px;font-weight:800;color:#22c55e;margin-bottom:12px">📊 Cách lấy Google Sheets
+                    URL</div>
+                <ol style="font-size:11px;color:#94a3b8;margin:0;padding-left:16px;line-height:2">
+                    <li>Mở Google Sheets của bạn → chọn <b>Extensions → Apps Script</b></li>
+                    <li>Dán script của Stonk vào → Nhấn <b>Deploy → New deployment</b></li>
+                    <li>Chọn loại: <b>Web App</b> → <i>Execute as: Me</i>, <i>Who has access: Anyone</i></li>
+                    <li>Nhấn <b>Deploy</b> → Copy URL dạng <code
+                            style="color:#22c55e">https://script.google.com/macros/s/.../exec</code></li>
+                    <li>Dán URL đó vào ô <b>Google Sheets URL</b> trong tab Báo cáo</li>
+                </ol>
+            </div>
+
+            <!-- VPS -->
+            <div
+                style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:20px">
+                <div style="font-size:13px;font-weight:800;color:#fbbf24;margin-bottom:12px">🖥️ Chạy tự động 24/7 trên
+                    VPS</div>
+                <ol style="font-size:11px;color:#94a3b8;margin:0;padding-left:16px;line-height:2">
+                    <li>Upload thư mục extension lên VPS Windows (RDP vào VPS)</li>
+                    <li>Mở Chrome trên VPS → bẫt Developer Mode → Load unpacked</li>
+                    <li>Nếu dùng relay riêng, chạy server Zalo trên VPS và điền URL riêng vào ô Server Zalo</li>
+                    <li>Nếu dùng relay Stonk, giữ ô Server Zalo là <code style="color:#fbbf24">mặc định</code></li>
+                    <li>Bật Auto Zalo/Sheet/Tele → đặt giờ → nhấn ✅ Áp dụng tất cả</li>
+                    <li>Để nhật ký VPS: xem mục <b>📋 NHẬT KÝ CHẠY NGẦM</b> cuối trang báo cáo</li>
+                </ol>
+            </div>
+
+            <div style="text-align:center;margin-top:20px">
+                <button id="btn-close-guide-footer"
+                    style="background:linear-gradient(135deg,#7c3aed,#a855f7);color:white;border:none;border-radius:10px;padding:10px 32px;font-weight:800;font-size:13px;cursor:pointer">✅
+                    Đã hiểu, bắt đầu dùng!</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
